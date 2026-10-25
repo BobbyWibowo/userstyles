@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         BobbyWibowo-pixiv.net
 @namespace    https://github.com/BobbyWibowo/userstyles
-@version      1.0.45
+@version      1.0.46
 @updateURL    https://github.com/BobbyWibowo/userstyles/raw/master/domains/pixiv.net.user.css
 @license      MIT
 ==/UserStyle== */
@@ -20,6 +20,12 @@
   #__premium_banner,
   /* home's top promotion banner */
   .sc-7b5ed552-1,
+  /* home's ranking banner */
+  [data-ga4-label="home_recommend"] [data-ga4-label="ranking_content"],
+  /* home's premium promotion banner */
+  [data-ga4-label="home_recommend"] [data-ga4-label="lead_content"]:has(a[href^="/premium/"]),
+  /* home's pixvision banner */
+  [data-ga4-label="home_recommend"] [data-ga4-label="pixivision_content"],
   /* recommended users */
   .jrLxAu,
   /* recommended users after following on artist page */
@@ -60,6 +66,10 @@
   .fwtRWn,
   /* bottom announcements on right sidebar (typically used for contests) */
   .pEWQe > .left-0 .sticky.bottom-0:last-child {
+    display: none !important;
+  }
+
+  .jlUAaw {
     display: none !important;
   }
 
@@ -203,6 +213,7 @@
 
   /* highlight visited artwork links */
   [href*="artworks/"]:not([href*="/bookmarks"]),
+  [href*="collections/"],
   [href*="novel/show.php"] {
     &:visited {
       color: #ffadff !important;
