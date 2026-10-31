@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         BobbyWibowo-pixiv.net
 @namespace    https://github.com/BobbyWibowo/userstyles
-@version      1.0.47
+@version      1.0.48
 @updateURL    https://github.com/BobbyWibowo/userstyles/raw/master/domains/pixiv.net.user.css
 @license      MIT
 ==/UserStyle== */
@@ -37,14 +37,14 @@
   .work-interactions .tooltip-container,
   /* expanded view booth popup */
   .cONxpR,
-  /* expanded view stats */
-  .KmAnp,
   /* expanded view booth sidebar */
   .cmCMBu:nth-child(3),
   /* expanded view limited-time effects & link */
   div:has(> img[src*="/seasonal-effect-tag/"], > a > img[src*="/seasonal-effect-tag/"]),
   /* expanded view contest link */
   div:has(> a > img[src*="/contest_icon_"]),
+  /* expanded view sidebar booth section */
+  aside > section:has(> div > a[href*=".booth.pm/"]),
   /* manga view like button */
   .dLCbDu,
   /* manga view bookmark button's stat */
@@ -96,11 +96,6 @@
     }
 
     figcaption {
-      /* stats */
-      footer + ul {
-        display: none !important;
-      }
-
       /* recommended popup after bookmarking */
       div:first-of-type[style*="opacity"] {
         display: none !important;
@@ -119,13 +114,6 @@
       /* display: none; */
       /* FIXME: prevent from breaking bookmarks page */
     }
-  }
-
-  /* hide bookmark stats in classic pages (e.g, bookmark_add.php) */
-  ._unit.complete-unit .bookmark-count {
-    font-size: 0 !important;
-    position: relative;
-    top: -4px;
   }
 
   ._unit.complete-unit .bookmark-count ._icon {
