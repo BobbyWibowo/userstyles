@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         BobbyWibowo-pixiv.net
 @namespace    https://github.com/BobbyWibowo/userstyles
-@version      1.0.48
+@version      1.0.49
 @updateURL    https://github.com/BobbyWibowo/userstyles/raw/master/domains/pixiv.net.user.css
 @license      MIT
 ==/UserStyle== */
@@ -195,7 +195,8 @@
       color: #1fa3fb !important;
     }
 
-    &:visited {
+    &:visited,
+    &:has(+ .utags_ul :is([data-utags_tags*="block"], [data-utags_tags*="hide"])) {
       color: #ffadff !important;
     }
   }
