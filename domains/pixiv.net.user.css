@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         BobbyWibowo-pixiv.net
 @namespace    https://github.com/BobbyWibowo/userstyles
-@version      1.0.49
+@version      1.0.50
 @updateURL    https://github.com/BobbyWibowo/userstyles/raw/master/domains/pixiv.net.user.css
 @license      MIT
 ==/UserStyle== */
@@ -9,10 +9,8 @@
 @-moz-document domain("pixiv.net") {
   body,
   input,
-  button,
-  .cBLcLA,
-  .gc-p {
-    font-family: Ubuntu, sans-serif !important;
+  button {
+    font-family: Ubuntu, sans-serif;
   }
 
   /* desktop only */
@@ -190,7 +188,15 @@
   }
 
   /* highlight artist links */
-  [href*="users/"]:not([href*="/artworks"], [href*="/bookmarks"], [href*="/collections"], [href*="/following"], [href*="/illustrations"], [href*="/manga"], [href*="/novels"], [href*="/request"]) {
+  [href*="users/"]:not(
+  [href*="/artworks"],
+  [href*="/bookmarks"],
+  [href*="/collections"],
+  [href*="/following"],
+  [href*="/illustrations"],
+  [href*="/manga"],
+  [href*="/novels"],
+  [href*="/request"]) {
     &:link {
       color: #1fa3fb !important;
     }
@@ -207,6 +213,22 @@
   [href*="novel/show.php"] {
     &:visited {
       color: #ffadff !important;
+    }
+  }
+
+  /** pixiv-utils compatibility **/
+
+  :not(#higher_specificity) .gc-p {
+    font-family: Ubuntu, sans-serif;
+  }
+
+  [data-pixiv_utils_blocked] {
+    [href*="artworks/"]:not([href*="/bookmarks"]),
+    [href*="collections/"],
+    [href*="novel/show.php"] {
+      &:visited {
+        color: rgb(92 92 92) !important;
+      }
     }
   }
 }
