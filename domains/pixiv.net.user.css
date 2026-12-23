@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         BobbyWibowo-pixiv.net
 @namespace    https://github.com/BobbyWibowo/userstyles
-@version      1.0.50
+@version      1.0.51
 @updateURL    https://github.com/BobbyWibowo/userstyles/raw/master/domains/pixiv.net.user.css
 @license      MIT
 ==/UserStyle== */
@@ -72,8 +72,8 @@
     display: none !important;
   }
 
-  /* expanded view */
-  main > section:has(figure) {
+  /* expanded view: illust */
+  div:not([data-ga4-entity-id^="novel/"]) > main > section:has(figure) {
     /* controls bar */
     div[style*="translateY"] {
       /* always show floating controls bar */
@@ -100,6 +100,28 @@
 
         & + div {
           margin-top: 32px !important;
+        }
+      }
+    }
+  }
+
+  /* expanded view: novel */
+  div[data-ga4-entity-id^="novel/"] > main > section {
+    /* controls bar */
+    div[style*="translateY"] {
+      /* always show floating controls bar */
+      transform: translateY(0%) !important;
+
+      /* remove floating booth button */
+      div:first-child:has(a[href*="booth.pm"]) {
+        display: none;
+      }
+
+      /* like & share buttons */
+      section {
+        > :nth-child(2 of div),
+        > :nth-last-child(1 of div) {
+          display: none !important;
         }
       }
     }
@@ -167,6 +189,13 @@
     display: none !important;
   }
 
+  div[class*="touch_global_touchDefault_"],
+  :where(div[class*="touch_global_touch_"]) {
+    div:has(> div[style*="position: relative"] > div:first-child[style*="max-height: 500px"]) {
+      display: none;
+    }
+  }
+
   /* home page, remove right sidebar */
   .cgtmvA > .grid > .bg-background2 {
     display: none !important;
@@ -226,7 +255,7 @@
     [href*="artworks/"]:not([href*="/bookmarks"]),
     [href*="collections/"],
     [href*="novel/show.php"] {
-      &:visited {
+      &[data-ga4-label="thumbnail_link"]:visited {
         color: rgb(92 92 92) !important;
       }
     }
